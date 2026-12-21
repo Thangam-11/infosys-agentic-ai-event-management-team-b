@@ -22,6 +22,9 @@ Built by **Team B** for the **Infosys Springboard AI Internship**.
 
 ## How It Works
 
+
+# add the new features in yml file
+
 ```text
 Browser (Next.js)
       │  HTTP + JSON, "Authorization: Bearer <token>"
