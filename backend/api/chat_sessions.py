@@ -13,7 +13,12 @@ from fastapi import APIRouter, HTTPException, Path, Query, status
 
 from api.deps import CurrentUser, DbSession
 from models import AgentRun, AgentRunStatus
-from schemas.chat_session import ChatSessionDetail, ChatSessionSummary, ChatTurn, ChatTurnToolCall
+from schemas.chat_session import (
+    ChatSessionDetail,
+    ChatSessionSummary,
+    ChatTurn,
+    ChatTurnToolCall,
+)
 from services import agent_log_service
 
 router = APIRouter(prefix="/api/chat/sessions", tags=["Chat"])

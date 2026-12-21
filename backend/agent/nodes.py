@@ -7,10 +7,16 @@ import os
 import time
 from typing import Any, Literal
 
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_anthropic import ChatAnthropic
+from langchain_core.messages import (
+    AIMessage,
+    BaseMessage,
+    HumanMessage,
+    SystemMessage,
+    ToolMessage,
+)
 from langchain_groq import ChatGroq
 from langchain_openai import ChatOpenAI
-from langchain_anthropic import ChatAnthropic
 from pydantic import BaseModel, Field
 
 from agent.context import AgentUser, agent_user_context
@@ -27,12 +33,12 @@ from tools.event_tools import (
     search_events,
     update_event,
 )
-from tools.serializers import event_to_dict
 from tools.registration_tools import (
     cancel_registration,
     list_my_registrations,
     register_participant,
 )
+from tools.serializers import event_to_dict
 from tools.venue_tools import (
     check_venue_availability,
     create_venue,

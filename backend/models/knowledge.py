@@ -1,16 +1,18 @@
 """Knowledge base models: policy and FAQ documents and the text chunks cut from them."""
 from __future__ import annotations
+
 from datetime import datetime
+
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
+    JSON,
     CheckConstraint,
     ForeignKey,
-    JSON,
     String,
     Text,
     UniqueConstraint,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from pgvector.sqlalchemy import Vector
 
 from database.base import Base
 from database.types import UTCDateTime, utc_now

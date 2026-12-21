@@ -25,7 +25,11 @@ from observability.logger import get_logger, log_execution
 from services import event_service, registration_service
 from services.auth_service import get_user_by_email
 from services.exceptions import NotFoundError, PermissionDeniedError, ServiceError
-from tools.serializers import error_result, my_registration_to_dict, registration_to_dict
+from tools.serializers import (
+    error_result,
+    my_registration_to_dict,
+    registration_to_dict,
+)
 
 logger = get_logger("tools.registrations")
 
@@ -101,7 +105,7 @@ class CancelRegistrationInput(BaseModel):
         return _clean_optional_email(value)
 
     @model_validator(mode="after")
-    def validate_lookup_keys(self) -> "CancelRegistrationInput":
+    def validate_lookup_keys(self) -> CancelRegistrationInput:
         if self.registration_id is None and self.event_id is None:
             raise ValueError("Provide either registration_id or event_id.")
         return self

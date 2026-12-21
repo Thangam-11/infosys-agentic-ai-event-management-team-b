@@ -14,11 +14,11 @@ from models.user import User, UserRole
 from models.venue import Venue
 
 __all__ = [
+    "DEFAULT_TICKET_TYPE",
     "AgentRun",
     "AgentRunStatus",
     "AgentSession",
     "AuditLog",
-    "DEFAULT_TICKET_TYPE",
     "Event",
     "EventStatus",
     "EventTicketType",

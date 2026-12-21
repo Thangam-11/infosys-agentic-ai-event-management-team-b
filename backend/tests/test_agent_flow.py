@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import json
 import uuid
-from typing import Any, Iterator
+from collections.abc import Iterator
+from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
@@ -23,7 +24,12 @@ from agent.graph import run_agent_turn
 from database.seed import seed_database
 from models import AgentRun, Event, Registration, User, UserRole, Venue
 from tests.factories import auth_headers, make_registration, make_user
-from tools.event_tools import cancel_event, create_event, get_event_details, search_events
+from tools.event_tools import (
+    cancel_event,
+    create_event,
+    get_event_details,
+    search_events,
+)
 from tools.registration_tools import (
     cancel_registration,
     list_my_registrations,
@@ -53,7 +59,7 @@ class FakeLLM:
         self.replies = list(replies)
         self.prompts: list[list[BaseMessage]] = []
 
-    def bind_tools(self, _tools: list[Any]) -> "FakeLLM":
+    def bind_tools(self, _tools: list[Any]) -> FakeLLM:
         return self
 
     def with_structured_output(self, schema: type) -> FakeStructuredLLM:

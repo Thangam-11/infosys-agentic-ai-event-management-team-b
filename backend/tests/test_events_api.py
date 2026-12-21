@@ -9,7 +9,13 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from models import User, UserRole, Venue
-from tests.factories import auth_headers, make_event, make_registration, make_user, make_venue
+from tests.factories import (
+    auth_headers,
+    make_event,
+    make_registration,
+    make_user,
+    make_venue,
+)
 
 TEN_AM = datetime(2027, 1, 15, 10, 0, tzinfo=timezone.utc)
 

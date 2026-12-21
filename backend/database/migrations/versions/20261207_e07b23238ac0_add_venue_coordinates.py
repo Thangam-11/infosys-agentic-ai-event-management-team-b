@@ -8,17 +8,16 @@ Venues get a latitude and longitude, so the map on the home page can place each 
 exactly. New venues get theirs from their address when they are created. The starter
 venues are filled in here, by name.
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
 
-from alembic import op
 import sqlalchemy as sa
-
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = 'e07b23238ac0'
-down_revision: Union[str, Sequence[str], None] = '876fdfa3e545'
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = '876fdfa3e545'
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 STARTER_VENUES = [
     ("Chennai Trade Centre", 13.018261, 80.186815),

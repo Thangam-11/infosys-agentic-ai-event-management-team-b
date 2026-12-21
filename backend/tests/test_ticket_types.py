@@ -13,7 +13,13 @@ from schemas.event import EventUpdate, TicketTypeInput
 from services.event_service import update_event
 from services.exceptions import ConflictError, InvalidInputError
 from services.registration_service import register_user_for_event
-from tests.factories import DEFAULT_EVENT_START, auth_headers, make_event, make_user, make_venue
+from tests.factories import (
+    DEFAULT_EVENT_START,
+    auth_headers,
+    make_event,
+    make_user,
+    make_venue,
+)
 
 
 @pytest.fixture()

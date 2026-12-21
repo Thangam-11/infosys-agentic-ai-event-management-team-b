@@ -13,7 +13,11 @@ from sqlalchemy.orm import Session
 from agent.state import AgentResponse, ToolCallRecord
 from database.types import utc_now
 from models import AgentRun, AgentSession, ToolCall, User, UserRole
-from services.agent_log_service import MAX_STORED_RESULT_CHARS, list_recent_runs, record_run
+from services.agent_log_service import (
+    MAX_STORED_RESULT_CHARS,
+    list_recent_runs,
+    record_run,
+)
 from tests.factories import auth_headers, make_user
 
 

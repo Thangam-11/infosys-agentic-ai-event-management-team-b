@@ -17,7 +17,12 @@ from observability.logger import get_logger, log_execution
 from schemas.venue import VenueCreate, VenueUpdate
 from services import venue_service
 from services.exceptions import ServiceError
-from tools.serializers import booking_to_dict, error_result, parse_iso_datetime, venue_to_dict
+from tools.serializers import (
+    booking_to_dict,
+    error_result,
+    parse_iso_datetime,
+    venue_to_dict,
+)
 
 logger = get_logger("tools.venues")
 

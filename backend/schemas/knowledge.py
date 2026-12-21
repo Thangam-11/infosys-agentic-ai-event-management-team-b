@@ -23,7 +23,7 @@ class KnowledgeDocumentCreate(BaseModel):
     venue_id: int | None = Field(default=None, ge=1, description="The venue this policy is for.")
 
     @model_validator(mode="after")
-    def one_scope_only(self) -> "KnowledgeDocumentCreate":
+    def one_scope_only(self) -> KnowledgeDocumentCreate:
         if self.event_id is not None and self.venue_id is not None:
             raise ValueError("A policy belongs to one event or one venue, not both.")
         return self

@@ -167,7 +167,7 @@ class Settings(BaseSettings):
         return value
 
     @model_validator(mode="after")
-    def require_strong_secret_in_production(self) -> "Settings":
+    def require_strong_secret_in_production(self) -> Settings:
         """Refuse to start in production with the placeholder or a short JWT secret."""
         if self.app_env != "production":
             return self

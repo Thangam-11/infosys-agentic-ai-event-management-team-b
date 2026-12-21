@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from datetime import datetime, timezone
-from typing import Any, Iterator
+from typing import Any
 
 import pytest
 from fastapi.exceptions import RequestValidationError
@@ -14,6 +15,8 @@ from sqlalchemy.orm import Session
 from agent.context import AgentUser, agent_user_context
 from agent.state import AgentResponse
 from database.seed import seed_database
+from models import Event, UserRole, Venue
+from tests.factories import make_user
 from tools.event_tools import (
     cancel_event,
     create_event,
@@ -26,10 +29,12 @@ from tools.registration_tools import (
     list_my_registrations,
     register_participant,
 )
-from models import Event, UserRole, Venue
-from tests.factories import make_user
-from tools.venue_tools import check_venue_availability, create_venue, list_venues, update_venue
-
+from tools.venue_tools import (
+    check_venue_availability,
+    create_venue,
+    list_venues,
+    update_venue,
+)
 
 PARTICIPANTS = ("alice", "bob", "charlie", "dana", "eve")
 

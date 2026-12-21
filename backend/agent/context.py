@@ -12,10 +12,11 @@ admin-only actions are refused for everyone else.
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import asdict, dataclass
-from typing import Any, Iterator
+from typing import Any
 
 from services.exceptions import PermissionDeniedError
 

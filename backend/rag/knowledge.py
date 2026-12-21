@@ -2,15 +2,18 @@
 Embeddings are generated with the BGE small model, run through fastembed (ONNX).
 """
 from __future__ import annotations
+
 import hashlib
 import math
 from functools import lru_cache
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
+
 from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import selectinload
+
 from database.session import session_scope
 from models.event import Event
 from models.knowledge import KnowledgeChunk, KnowledgeDocument

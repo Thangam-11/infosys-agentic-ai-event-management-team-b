@@ -6,7 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from database.supabase_sql import DEFAULT_OUTPUT_DIR, head_revision, render_sql, write_migration
+from database.supabase_sql import (
+    DEFAULT_OUTPUT_DIR,
+    head_revision,
+    render_sql,
+    write_migration,
+)
 
 PREVIOUS_REVISION = "28e5ec00278d"
 

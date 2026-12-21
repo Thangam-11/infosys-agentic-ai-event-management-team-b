@@ -270,10 +270,9 @@ def test_session_scope_commits_on_success(
 def test_session_scope_rolls_back_on_error(
     patched_session_factory: None, db_session: Session
 ) -> None:
-    with pytest.raises(RuntimeError):
-        with session_scope() as session:
-            make_venue(session, name="Grand Ballroom", capacity=300)
-            raise RuntimeError("something failed after the insert")
+    with pytest.raises(RuntimeError), session_scope() as session:
+        make_venue(session, name="Grand Ballroom", capacity=300)
+        raise RuntimeError("something failed after the insert")
 
     assert db_session.scalars(select(Venue)).all() == []
 

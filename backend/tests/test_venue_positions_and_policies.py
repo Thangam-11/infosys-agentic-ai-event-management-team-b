@@ -8,8 +8,8 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-import rag.knowledge as knowledge
 from models import UserRole
+from rag import knowledge
 from schemas.venue import VenueCreate, VenueUpdate
 from services import geocoding, venue_service
 from tests.factories import auth_headers, make_event, make_user, make_venue

@@ -9,17 +9,16 @@ The sample events used to point at pictures that ship with the frontend
 that still use one of the old paths are pointed at the bucket. Pictures that hosts
 uploaded are not touched.
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
 
-from alembic import op
 import sqlalchemy as sa
-
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = '876fdfa3e545'
-down_revision: Union[str, Sequence[str], None] = 'd4c5f3ee6706'
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = 'd4c5f3ee6706'
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 OLD_BASE = "/images/events"
 NEW_BASE = "https://pub-e0b2bcebe8fc44cfb37623306f130216.r2.dev/seed/events"

@@ -13,7 +13,14 @@ from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from database.types import as_utc, utc_now
-from models import Event, EventStatus, EventTicketType, Registration, RegistrationStatus, Venue
+from models import (
+    Event,
+    EventStatus,
+    EventTicketType,
+    Registration,
+    RegistrationStatus,
+    Venue,
+)
 from observability.logger import get_logger
 from schemas.event import EventCreate, EventUpdate, TicketTypeInput
 from schemas.venue import VenueBooking

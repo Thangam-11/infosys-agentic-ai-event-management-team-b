@@ -11,19 +11,18 @@ registration can carry any ticket type's name; existing rows keep "standard".
 Six of the sample events get ticket types, so the site shows priced tickets next to
 free events.
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
 
-from alembic import op
 import sqlalchemy as sa
+from alembic import op
 
 from database.types import UTCDateTime
 
-
 # revision identifiers, used by Alembic.
 revision: str = 'a3f9c1d2e8b4'
-down_revision: Union[str, Sequence[str], None] = 'd07c855cf126'
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = 'd07c855cf126'
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:

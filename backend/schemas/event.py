@@ -131,7 +131,7 @@ class EventCreate(BaseModel):
         return as_utc(value)
 
     @model_validator(mode="after")
-    def end_must_be_after_start(self) -> "EventCreate":
+    def end_must_be_after_start(self) -> EventCreate:
         if self.end_time <= self.start_time:
             raise ValueError("end_time must be after start_time.")
         if any(ticket.id is not None for ticket in self.ticket_types):
@@ -191,7 +191,7 @@ class EventUpdate(BaseModel):
         return None if value is None else as_utc(value)
 
     @model_validator(mode="after")
-    def ticket_types_are_valid(self) -> "EventUpdate":
+    def ticket_types_are_valid(self) -> EventUpdate:
         _check_ticket_types(self.ticket_types)
         return self
 

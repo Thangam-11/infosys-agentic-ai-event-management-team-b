@@ -9,8 +9,8 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-import rag.knowledge as knowledge
 from models.knowledge import KnowledgeDocument
+from rag import knowledge
 
 
 def test_split_text_creates_overlapping_chunks(

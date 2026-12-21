@@ -2,7 +2,7 @@
 #
 #   docker compose up --build
 #
-#   Frontend   http://localhost:3000
+#   Frontend   http://localhost:3001
 #   API docs   http://localhost:8000/docs
 #
 # Before the first run, copy backend/.env.example to backend/.env and set an LLM key
@@ -19,7 +19,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: ${POSTGRES_DB:-event_management}
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -34,14 +34,11 @@ services:
       - path: ./backend/.env
         required: false
     environment:
-      # Inside Docker the database is reached by its service name "db", not localhost.
-      # These values replace anything set for them in backend/.env.
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-event_management}
-      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      CORS_ORIGINS: "http://localhost:3001,http://127.0.0.1:3001"
     ports:
       - "8000:8000"
     volumes:
-      # Uploaded event images, kept between restarts when Cloudflare R2 is not configured.
       - uploads_data:/app/data/uploads
     depends_on:
       db:
@@ -54,7 +51,7 @@ services:
         # The browser calls the API on the host machine's published port.
         NEXT_PUBLIC_API_URL: http://localhost:8000/api
     ports:
-      - "3000:3000"
+      - "3001:3000"
     depends_on:
       - backend
 
