@@ -14,10 +14,20 @@ cp .env.example .env                      # then edit DATABASE_URL, JWT_SECRET_K
 uv run alembic upgrade head               # create the tables
 uv run python -m database.seed --admin-email admin@example.com --admin-name "Team Admin"
 uv run uvicorn api.chat:app --reload --port 8000
+
+
+
 ```
 
 - Swagger UI: http://localhost:8000/docs
 - Health check: http://localhost:8000/health
+
+
+
+Reading events and venues needs no login, so the public website can show them to any visitor. `POST /api/chat` also works without a login, with a visitor limited to the read-only tools. Everything that changes data needs a token.
+
+
+
 
 To use a protected endpoint in Swagger UI, call `POST /api/auth/login`, click **Authorize**, and paste the `access_token`.
 
