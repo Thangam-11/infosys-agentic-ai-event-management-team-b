@@ -18,6 +18,7 @@ Built by **Team B** for the **Infosys Springboard AI Internship**.
 > [!NOTE]
 > This is an internship project under active development. See [Current Status](#current-status) for what works today.
 
+# updated the ci yml file 
 ---
 
 ## How It Works
